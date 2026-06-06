@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GNOMI — Growth Strategy Pitch Deck</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f3ee;
+    --accent: #c8f135;
+    --accent2: #ff6b35;
+    --gray: #1a1a1a;
+    --gray2: #2a2a2a;
+    --gray3: #3a3a3a;
+    --muted: #888;
+    --font-display: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+    --font-mono: 'DM Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* NAV */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 2rem;
+    background: rgba(10,10,10,0.9);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--gray2);
+  }
+  .nav-logo { font-family: var(--font-display); font-weight: 800; font-size: 16px; color: var(--accent); letter-spacing: 0.05em; }
+  .nav-slides { display: flex; gap: 4px; }
+  .nav-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gray3); cursor: pointer; transition: background 0.2s; }
+  .nav-dot.active { background: var(--accent); }
+  .nav-info { font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+
+  /* SLIDE */
+  .slide {
+    min-height: 100vh; padding: 7rem 2rem 3rem;
+    display: flex; flex-direction: column; justify-content: center;
+    max-width: 900px; margin: 0 auto;
+    border-bottom: 1px solid var(--gray2);
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 0.5s, transform 0.5s;
+  }
+  .slide.visible { opacity: 1; transform: none; }
+
+  .slide-num {
+    font-family: var(--font-mono); font-size: 11px; color: var(--accent);
+    letter-spacing: 0.12em; margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .slide-num::after { content: ''; flex: 1; max-width: 60px; height: 1px; background: var(--gray3); }
+
+  h1 {
+    font-family: var(--font-display); font-weight: 800;
+    font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1.05;
+    letter-spacing: -0.02em; margin-bottom: 1.5rem;
+  }
+  h2 {
+    font-family: var(--font-display); font-weight: 700;
+    font-size: clamp(1.8rem, 4vw, 3rem); line-height: 1.1;
+    letter-spacing: -0.02em; margin-bottom: 1.25rem;
+  }
+  h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.1rem; margin-bottom: 0.5rem; }
+
+  .accent { color: var(--accent); }
+  .accent2 { color: var(--accent2); }
+
+  p { color: #b0aca4; line-height: 1.75; margin-bottom: 0.75rem; max-width: 620px; }
+  p strong { color: var(--white); font-weight: 500; }
+
+  /* TAGS */
+  .tag {
+    display: inline-block; font-family: var(--font-mono); font-size: 10px;
+    padding: 3px 8px; border-radius: 3px; letter-spacing: 0.06em;
+    text-transform: uppercase; margin: 2px;
+  }
+  .tag-green { background: rgba(200,241,53,0.12); color: var(--accent); border: 1px solid rgba(200,241,53,0.25); }
+  .tag-orange { background: rgba(255,107,53,0.12); color: var(--accent2); border: 1px solid rgba(255,107,53,0.25); }
+  .tag-white { background: rgba(245,243,238,0.06); color: var(--white); border: 1px solid rgba(245,243,238,0.12); }
+
+  /* GRID */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.5rem; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; margin-top: 1.5rem; }
+  .grid4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 0.75rem; margin-top: 1.5rem; }
+
+  /* CARDS */
+  .card {
+    background: var(--gray); border: 1px solid var(--gray3);
+    border-radius: 8px; padding: 1.25rem;
+  }
+  .card-accent { border-top: 2px solid var(--accent); }
+  .card-orange { border-top: 2px solid var(--accent2); }
+  .card h3 { color: var(--white); font-size: 0.95rem; margin-bottom: 0.4rem; }
+  .card p { font-size: 13px; color: var(--muted); margin: 0; max-width: none; }
+
+  /* STAT */
+  .stat { padding: 1rem; background: var(--gray); border: 1px solid var(--gray3); border-radius: 8px; }
+  .stat-num { font-family: var(--font-display); font-size: 2.2rem; font-weight: 800; color: var(--accent); line-height: 1; }
+  .stat-label { font-size: 12px; color: var(--muted); margin-top: 4px; font-family: var(--font-mono); }
+
+  /* FUNNEL */
+  .funnel { display: flex; align-items: center; gap: 0; margin-top: 1.5rem; flex-wrap: wrap; }
+  .funnel-step {
+    background: var(--gray2); border: 1px solid var(--gray3);
+    padding: 0.75rem 1.1rem; font-size: 13px; flex: 1; min-width: 120px;
+    text-align: center; position: relative;
+  }
+  .funnel-step:first-child { border-radius: 6px 0 0 6px; }
+  .funnel-step:last-child { border-radius: 0 6px 6px 0; }
+  .funnel-step .label { font-size: 10px; color: var(--accent); font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; display: block; margin-bottom: 3px; }
+  .funnel-step .val { font-weight: 500; color: var(--white); font-size: 13px; }
+  .funnel-arrow { color: var(--gray3); font-size: 18px; padding: 0 4px; }
+
+  /* TIMELINE */
+  .timeline { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0; margin-top: 1.5rem; }
+  .tl-item { padding: 1.25rem; border: 1px solid var(--gray3); position: relative; }
+  .tl-item:first-child { border-radius: 8px 0 0 8px; }
+  .tl-item:last-child { border-radius: 0 8px 8px 0; }
+  .tl-month { font-family: var(--font-mono); font-size: 10px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.5rem; }
+  .tl-title { font-weight: 600; font-size: 14px; color: var(--white); margin-bottom: 0.5rem; font-family: var(--font-display); }
+  .tl-item ul { list-style: none; padding: 0; }
+  .tl-item li { font-size: 12px; color: var(--muted); padding: 2px 0; padding-left: 12px; position: relative; }
+  .tl-item li::before { content: '—'; position: absolute; left: 0; color: var(--gray3); }
+
+  /* CHANNEL PILL */
+  .channels { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1rem; }
+  .ch {
+    display: flex; align-items: center; gap: 6px;
+    background: var(--gray2); border: 1px solid var(--gray3);
+    border-radius: 20px; padding: 5px 12px; font-size: 12px;
+  }
+  .ch-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+
+  /* SOCIAL MOCK */
+  .social-mock {
+    background: #111; border: 1px solid var(--gray2);
+    border-radius: 12px; overflow: hidden; max-width: 360px;
+  }
+  .social-header { padding: 12px 14px; border-bottom: 1px solid var(--gray2); display: flex; align-items: center; gap: 10px; }
+  .social-avatar { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; flex-shrink: 0; }
+  .social-name { font-size: 13px; font-weight: 500; color: var(--white); }
+  .social-handle { font-size: 11px; color: var(--muted); }
+  .social-body { padding: 14px; font-size: 13px; color: #c0bdb6; line-height: 1.65; }
+  .social-card { margin: 10px 14px 14px; background: var(--gray2); border: 1px solid var(--gray3); border-radius: 8px; padding: 10px 12px; }
+  .social-card-label { font-size: 9px; color: var(--accent); font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
+  .social-card-title { font-size: 12px; font-weight: 500; color: var(--white); line-height: 1.4; margin-bottom: 3px; }
+  .social-card-sub { font-size: 11px; color: var(--muted); }
+  .social-footer { padding: 8px 14px 12px; display: flex; gap: 16px; }
+  .social-action { font-size: 11px; color: var(--muted); display: flex; align-items: center; gap: 4px; }
+
+  /* KPI TABLE */
+  .kpi-table { width: 100%; border-collapse: collapse; margin-top: 1.25rem; }
+  .kpi-table th { text-align: left; font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); padding: 0.5rem 1rem; border-bottom: 1px solid var(--gray3); }
+  .kpi-table td { padding: 0.65rem 1rem; border-bottom: 1px solid var(--gray2); font-size: 13px; color: #b0aca4; }
+  .kpi-table td:first-child { color: var(--white); font-weight: 500; }
+  .kpi-table td .target { color: var(--accent); font-family: var(--font-mono); font-size: 12px; }
+
+  /* DIVIDER */
+  .hr { border: none; border-top: 1px solid var(--gray2); margin: 1.5rem 0; }
+
+  /* COVER SPECIAL */
+  .cover-eyebrow { font-family: var(--font-mono); font-size: 11px; color: var(--accent); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 1.5rem; }
+  .cover-tagline { font-size: 1rem; color: var(--muted); max-width: 500px; margin-top: 1.5rem; line-height: 1.7; }
+  .cover-meta { display: flex; gap: 2rem; margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--gray2); }
+  .cover-meta-item { font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+  .cover-meta-item strong { display: block; color: var(--white); font-size: 14px; font-family: var(--font-body); font-weight: 500; margin-bottom: 2px; }
+
+  /* QUOTE */
+  .pullquote {
+    border-left: 3px solid var(--accent); padding-left: 1.25rem;
+    margin: 1.5rem 0; font-family: var(--font-display); font-size: 1.2rem;
+    font-weight: 600; color: var(--white); line-height: 1.4;
+  }
+
+  /* LIST */
+  .pts { list-style: none; padding: 0; margin-top: 1rem; }
+  .pts li { padding: 0.4rem 0 0.4rem 1.5rem; position: relative; color: #b0aca4; font-size: 14px; border-bottom: 1px solid var(--gray2); }
+  .pts li::before { content: '→'; position: absolute; left: 0; color: var(--accent); }
+  .pts li:last-child { border: none; }
+
+  /* SOCIAL GRID */
+  .social-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; margin-top: 1.5rem; align-items: start; }
+
+  @media (max-width: 700px) {
+    .grid2, .grid3, .grid4 { grid-template-columns: 1fr; }
+    .timeline { grid-template-columns: 1fr; }
+    .social-grid { grid-template-columns: 1fr; }
+    h1 { font-size: 2.2rem; }
+    h2 { font-size: 1.6rem; }
+    .funnel { flex-direction: column; }
+    .funnel-step { border-radius: 6px !important; width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-logo">GNOMI × FOMO</div>
+  <div class="nav-slides" id="navDots"></div>
+  <div class="nav-info">Growth Strategy · Track 1</div>
+</nav>
+
+<!-- SLIDE 0: COVER -->
+<section class="slide" data-slide="0">
+  <div class="slide-num">00 · Cover</div>
+  <div class="cover-eyebrow">GNOMI Growth Hackathon · Track 1: Growth Strategist</div>
+  <h1>Make the next<br>generation <span class="accent">care.</span></h1>
+  <p class="cover-tagline">A complete go-to-market strategy for bringing GNOMI's AI intelligence layer to Gen Z — across creators, campuses, and viral moments.</p>
+  <div class="cover-meta">
+    <div class="cover-meta-item"><strong>Strategy</strong>Creator-led + PLG</div>
+    <div class="cover-meta-item"><strong>Market</strong>North America, Gen Z</div>
+    <div class="cover-meta-item"><strong>Timeline</strong>90-day launch roadmap</div>
+    <div class="cover-meta-item"><strong>CAC Target</strong>~$0 paid</div>
+  </div>
+</section>
+
+<!-- SLIDE 1: POSITIONING -->
+<section class="slide" data-slide="1">
+  <div class="slide-num">01 · Positioning</div>
+  <h2>Not a news app.<br>An <span class="accent">intelligence layer.</span></h2>
+  <p>GNOMI sits between Gen Z and the noise — synthesizing real-time news, markets, earnings, and filings into clear, sourced analysis. The positioning is not "better news." It's <strong>"finally, something you can trust."</strong></p>
+
+  <div class="pullquote">"When news becomes a headline,<br>it's already too late."</div>
+
+  <div class="grid3">
+    <div class="card card-accent">
+      <h3>The problem</h3>
+      <p>TikTok, X, Reddit — built for engagement, not truth. Algorithms reward outrage, not insight.</p>
+    </div>
+    <div class="card card-accent">
+      <h3>The gap</h3>
+      <p>Bloomberg-grade intelligence exists — but it's behind paywalls and feels like homework.</p>
+    </div>
+    <div class="card card-accent">
+      <h3>GNOMI's answer</h3>
+      <p>Real-time AI analyst. Ask anything. Get sourced, structured intelligence in seconds.</p>
+    </div>
+  </div>
+
+  <div style="margin-top:1.5rem; display:flex; gap:8px; flex-wrap:wrap;">
+    <span class="tag tag-green">$30M raised</span>
+    <span class="tag tag-green">189 countries</span>
+    <span class="tag tag-green">17+ languages</span>
+    <span class="tag tag-green">FactSet · ElevenLabs · Quartr</span>
+    <span class="tag tag-white">Finance Mode (Pro)</span>
+  </div>
+</section>
+
+<!-- SLIDE 2: TARGET AUDIENCE -->
+<section class="slide" data-slide="2">
+  <div class="slide-num">02 · Target audience</div>
+  <h2>Five <span class="accent">power segments</span></h2>
+  <p>Not all Gen Z. The <strong>financially-curious Gen Z</strong> who wants to be smarter than their peers — not just entertained.</p>
+
+  <div class="grid2" style="margin-top:1.25rem;">
+    <div class="card">
+      <div style="margin-bottom:8px;"><span class="tag tag-green">Primary</span></div>
+      <h3>Finance students &amp; investment club members</h3>
+      <p>18–24. Active on campus. High trust networks. They share with each other before going public.</p>
+    </div>
+    <div class="card">
+      <div style="margin-bottom:8px;"><span class="tag tag-green">Primary</span></div>
+      <h3>FinTok / FinTwit creators (micro)</h3>
+      <p>1K–200K followers. Produce content about markets, investing, macro. Desperate for faster research.</p>
+    </div>
+    <div class="card">
+      <div style="margin-bottom:8px;"><span class="tag tag-white">Secondary</span></div>
+      <h3>Young professionals (22–29)</h3>
+      <p>First jobs in finance, consulting, tech. Want to sound smart in meetings. Morning briefing habit.</p>
+    </div>
+    <div class="card">
+      <div style="margin-bottom:8px;"><span class="tag tag-white">Secondary</span></div>
+      <h3>Startup &amp; crypto natives</h3>
+      <p>Track funding rounds, crypto markets, tech policy. Already used to AI tools.</p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:1rem; border-left: 2px solid var(--accent2);">
+    <h3>The connector: "The First to Know" identity</h3>
+    <p>Across all segments, the psychological driver is the same — <strong>social status through information advantage.</strong> GNOMI makes you the person who understood it first.</p>
+  </div>
+</section>
+
+<!-- SLIDE 3: CONTENT FLYWHEEL -->
+<section class="slide" data-slide="3">
+  <div class="slide-num">03 · Content flywheel</div>
+  <h2>The output <span class="accent">is</span> the content.</h2>
+  <p>GNOMI's intelligence doesn't need a marketing team to create content. <strong>Every query generates shareable output.</strong> The flywheel runs itself.</p>
+
+  <div style="margin-top:1.5rem; display:grid; grid-template-columns: repeat(4, 1fr); gap:0; border: 1px solid var(--gray3); border-radius: 8px; overflow: hidden;">
+    <div style="padding:1.25rem; border-right: 1px solid var(--gray3); background: var(--gray);">
+      <div style="font-family: var(--font-mono); font-size:10px; color: var(--accent); margin-bottom:6px;">01</div>
+      <div style="font-weight:600; font-size:14px; color: var(--white); margin-bottom:6px;">Event happens</div>
+      <div style="font-size:12px; color: var(--muted);">Fed moves. Earnings drop. Macro shock. GNOMI generates instant intelligence.</div>
+    </div>
+    <div style="padding:1.25rem; border-right: 1px solid var(--gray3); background: var(--gray2);">
+      <div style="font-family: var(--font-mono); font-size:10px; color: var(--accent); margin-bottom:6px;">02</div>
+      <div style="font-weight:600; font-size:14px; color: var(--white); margin-bottom:6px;">User shares</div>
+      <div style="font-size:12px; color: var(--muted);">Creator or campus analyst posts GNOMI card. They look smart. Followers click.</div>
+    </div>
+    <div style="padding:1.25rem; border-right: 1px solid var(--gray3); background: var(--gray);">
+      <div style="font-family: var(--font-mono); font-size:10px; color: var(--accent); margin-bottom:6px;">03</div>
+      <div style="font-weight:600; font-size:14px; color: var(--white); margin-bottom:6px;">New users sign up</div>
+      <div style="font-size:12px; color: var(--muted);">Traffic to GNOMI. Free tier converts. Power users discover Finance Mode → Pro.</div>
+    </div>
+    <div style="padding:1.25rem; background: var(--gray2);">
+      <div style="font-family: var(--font-mono); font-size:10px; color: var(--accent); margin-bottom:6px;">04</div>
+      <div style="font-weight:600; font-size:14px; color: var(--white); margin-bottom:6px;">They share too</div>
+      <div style="font-size:12px; color: var(--muted);">New users repeat the cycle. Flywheel compounds with every market event.</div>
+    </div>
+  </div>
+
+  <div class="grid3" style="margin-top:1rem;">
+    <div class="card">
+      <h3>Intelligence cards</h3>
+      <p>Auto-generated shareable summaries on breaking events. One tap to X or Stories.</p>
+    </div>
+    <div class="card">
+      <h3>Weekly briefings</h3>
+      <p>Campus analysts send weekly GNOMI digest to their club. GNOMI = the source.</p>
+    </div>
+    <div class="card">
+      <h3>Creator videos</h3>
+      <p>Creators cite GNOMI in video research. "I asked GNOMI" becomes a recurring format.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 4: DISTRIBUTION CHANNELS -->
+<section class="slide" data-slide="4">
+  <div class="slide-num">04 · Distribution channels</div>
+  <h2>Meet them <span class="accent">where they are.</span></h2>
+  <p>Prioritized by reach × trust × cost efficiency. <strong>Organic-first. Paid only to amplify what's already working.</strong></p>
+
+  <div class="grid2" style="margin-top:1.25rem;">
+    <div>
+      <div style="font-family:var(--font-mono); font-size:10px; color:var(--accent); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:10px;">Tier 1 — Primary</div>
+      <div class="channels">
+        <div class="ch"><div class="ch-dot" style="background:#ff6b35;"></div> TikTok / FinTok</div>
+        <div class="ch"><div class="ch-dot" style="background:#1d9bf0;"></div> X / FinTwit</div>
+        <div class="ch"><div class="ch-dot" style="background:#e1306c;"></div> Instagram Reels</div>
+        <div class="ch"><div class="ch-dot" style="background:#c8f135;"></div> Campus communities</div>
+      </div>
+      <div style="margin-top:12px; font-size:12px; color:var(--muted);">Highest organic reach for Gen Z finance content. Creator-led = trusted distribution.</div>
+    </div>
+    <div>
+      <div style="font-family:var(--font-mono); font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:10px;">Tier 2 — Amplify</div>
+      <div class="channels">
+        <div class="ch"><div class="ch-dot" style="background:#0077b5;"></div> LinkedIn</div>
+        <div class="ch"><div class="ch-dot" style="background:#ff4500;"></div> Reddit (r/investing)</div>
+        <div class="ch"><div class="ch-dot" style="background:#5865f2;"></div> Discord servers</div>
+        <div class="ch"><div class="ch-dot" style="background:#888;"></div> Finance newsletters</div>
+      </div>
+      <div style="margin-top:12px; font-size:12px; color:var(--muted);">Stronger for young professionals and crypto-natives. Newsletter partnerships for credibility.</div>
+    </div>
+  </div>
+
+  <div class="card card-orange" style="margin-top:1rem;">
+    <h3>Key insight: channel × content match</h3>
+    <p>TikTok = "I asked GNOMI" video format &nbsp;·&nbsp; X = intelligence card share &nbsp;·&nbsp; Campus = weekly briefing email &nbsp;·&nbsp; Discord = live event thread</p>
+  </div>
+</section>
+
+<!-- SLIDE 5: VIRALITY MECHANICS -->
+<section class="slide" data-slide="5">
+  <div class="slide-num">05 · Virality mechanics</div>
+  <h2>Why they'll <span class="accent">share it.</span></h2>
+  <p>Virality isn't manufactured. It's designed. GNOMI has three natural sharing triggers built into the product.</p>
+
+  <div class="grid3" style="margin-top:1.25rem;">
+    <div class="card card-accent">
+      <h3>Social capital</h3>
+      <p>Sharing a GNOMI intelligence card makes the sharer look informed. "I knew about this before it trended."</p>
+      <div style="margin-top:10px;"><span class="tag tag-green">Identity trigger</span></div>
+    </div>
+    <div class="card card-accent">
+      <h3>Prediction mechanic</h3>
+      <p>Before a market event, GNOMI generates a prediction card. Users share their call publicly. Being right = social proof.</p>
+      <div style="margin-top:10px;"><span class="tag tag-green">FOMO trigger</span></div>
+    </div>
+    <div class="card card-accent">
+      <h3>Referral flywheel</h3>
+      <p>Campus analysts: bring 5 active users → Pro renewal extended. Incentive is product access, not cash.</p>
+      <div style="margin-top:10px;"><span class="tag tag-green">Incentive trigger</span></div>
+    </div>
+  </div>
+
+  <div class="hr"></div>
+
+  <div class="grid2">
+    <div>
+      <h3 style="color:var(--white); margin-bottom:8px;">Shareable intelligence card</h3>
+      <p style="font-size:13px;">Auto-generated on major events. One-screen format. GNOMI branding embedded. User's name on share = social proof.</p>
+    </div>
+    <div>
+      <h3 style="color:var(--white); margin-bottom:8px;">"I asked GNOMI" format</h3>
+      <p style="font-size:13px;">Creators frame videos around GNOMI queries. Format is replicable. Turns every creator into a GNOMI distribution partner.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 6: KPIs -->
+<section class="slide" data-slide="6">
+  <div class="slide-num">06 · KPIs</div>
+  <h2>Measure what <span class="accent">actually matters.</span></h2>
+  <p>North Star: <strong>Weekly Active Intelligence Users (WAU)</strong> — not downloads. Not installs. People who come back because GNOMI makes them smarter.</p>
+
+  <table class="kpi-table">
+    <thead>
+      <tr>
+        <th>Metric</th>
+        <th>Why it matters</th>
+        <th>Month 1 target</th>
+        <th>Month 3 target</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Weekly Active Users (WAU)</td><td style="color:var(--muted);">Core habit signal</td><td><span class="target">500</span></td><td><span class="target">1,800+</span></td></tr>
+      <tr><td>New sign-ups</td><td style="color:var(--muted);">Top of funnel</td><td><span class="target">1,200</span></td><td><span class="target">4,000+</span></td></tr>
+      <tr><td>Activation rate</td><td style="color:var(--muted);">3 sessions in 7 days</td><td><span class="target">35%</span></td><td><span class="target">45%</span></td></tr>
+      <tr><td>Share rate</td><td style="color:var(--muted);">Virality proxy</td><td><span class="target">8%</span></td><td><span class="target">15%</span></td></tr>
+      <tr><td>Creator content pieces</td><td style="color:var(--muted);">Distribution velocity</td><td><span class="target">150</span></td><td><span class="target">600+</span></td></tr>
+      <tr><td>Campus referrals</td><td style="color:var(--muted);">High-trust conversions</td><td><span class="target">200</span></td><td><span class="target">900+</span></td></tr>
+      <tr><td>Free → Pro conversion</td><td style="color:var(--muted);">Revenue signal</td><td><span class="target">3%</span></td><td><span class="target">7%</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="card" style="margin-top:1rem; border-color: var(--accent);">
+    <p style="font-size:13px; margin:0;"><strong>Paid CAC: ~$0</strong> &nbsp;·&nbsp; Cost = free Pro seats for 100 campus analysts + 50 creators &nbsp;·&nbsp; Estimated cost: &lt;$15K for first 1,800 active users</p>
+  </div>
+</section>
+
+<!-- SLIDE 7: CREATOR STRATEGY -->
+<section class="slide" data-slide="7">
+  <div class="slide-num">07 · Creator strategy</div>
+  <h2>Not influencers.<br><span class="accent">Infrastructure.</span></h2>
+  <p>Don't pay creators to promote GNOMI. <strong>Make GNOMI indispensable to their workflow.</strong> They promote it because it makes their content better.</p>
+
+  <div class="grid2" style="margin-top:1.25rem;">
+    <div>
+      <div style="font-family:var(--font-mono); font-size:10px; color:var(--accent); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:12px;">Tier 1 — FinTok micro-creators (1K–50K)</div>
+      <ul class="pts">
+        <li>Finance explainer accounts — use GNOMI for research backbone</li>
+        <li>"Explain this earnings call" format — GNOMI does the work</li>
+        <li>No script needed — the output IS the content</li>
+        <li>Offer: Free Pro for 3 months + early feature access</li>
+      </ul>
+    </div>
+    <div>
+      <div style="font-family:var(--font-mono); font-size:10px; color:var(--accent); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:12px;">Tier 2 — Campus creators + club accounts</div>
+      <ul class="pts">
+        <li>Investment club Instagram / LinkedIn accounts</li>
+        <li>"GNOMI Campus Analyst" title — resume value for students</li>
+        <li>Weekly intelligence digest sent to club members</li>
+        <li>Pilot: Georgia Tech — existing network ready Day 1</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="grid2" style="margin-top:1rem;">
+    <div class="card card-orange">
+      <h3>Finance meme accounts</h3>
+      <p>High reach, low friction. GNOMI cards work as meme format. "POV: you asked GNOMI about the Fed" — relatable, shareable, viral.</p>
+    </div>
+    <div class="card card-orange">
+      <h3>AI / tech newsletter writers</h3>
+      <p>Morning Brew, Finimize-style writers. GNOMI as their research tool + editorial mention. Credibility + professional audience.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 8: LAUNCH ROADMAP -->
+<section class="slide" data-slide="8">
+  <div class="slide-num">08 · Launch roadmap</div>
+  <h2>90 days.<br><span class="accent">Three phases.</span></h2>
+  <p>Seed the right people → activate sharing → scale what works. No paid ads until organic proof of concept.</p>
+
+  <div class="timeline">
+    <div class="tl-item" style="border-top: 3px solid var(--accent);">
+      <div class="tl-month">Month 1 · Seed</div>
+      <div class="tl-title">Build the foundation</div>
+      <ul>
+        <li>Onboard 50 FinTok creators (Pro access)</li>
+        <li>Launch shareable card format</li>
+        <li>Seed 5 campuses — GT first</li>
+        <li>Set up tracking dashboard</li>
+        <li>Build "I asked GNOMI" content template</li>
+      </ul>
+    </div>
+    <div class="tl-item" style="border-top: 3px solid #888; border-left: 1px solid var(--gray3);">
+      <div class="tl-month">Month 2 · Activate</div>
+      <div class="tl-title">Turn on the flywheel</div>
+      <ul>
+        <li>Scale campus network to 20 schools</li>
+        <li>Activate referral mechanic</li>
+        <li>Launch prediction card format</li>
+        <li>First Reddit / Discord seeding</li>
+        <li>Identify top 5 performing creators</li>
+      </ul>
+    </div>
+    <div class="tl-item" style="border-top: 3px solid #888; border-left: 1px solid var(--gray3);">
+      <div class="tl-month">Month 3 · Scale</div>
+      <div class="tl-title">Double down on what works</div>
+      <ul>
+        <li>Paid amplification on top organic posts</li>
+        <li>Newsletter partnership launch</li>
+        <li>Pro conversion push to activated users</li>
+        <li>Measure WAU, share rate, CAC</li>
+        <li>Optimize and repeat</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="funnel" style="margin-top:1.5rem;">
+    <div class="funnel-step"><span class="label">Creator</span><span class="val">50 onboarded</span></div>
+    <div class="funnel-arrow">→</div>
+    <div class="funnel-step"><span class="label">Organic reach</span><span class="val">~500K impressions</span></div>
+    <div class="funnel-arrow">→</div>
+    <div class="funnel-step"><span class="label">Sign-ups</span><span class="val">4,000+</span></div>
+    <div class="funnel-arrow">→</div>
+    <div class="funnel-step"><span class="label">Active users</span><span class="val">1,800 WAU</span></div>
+    <div class="funnel-arrow">→</div>
+    <div class="funnel-step"><span class="label">Pro converts</span><span class="val">7% = 126</span></div>
+  </div>
+</section>
+
+<!-- SLIDE 9: MOCK SOCIAL POSTS -->
+<section class="slide" data-slide="9">
+  <div class="slide-num">09 · Mock social posts</div>
+  <h2>What it looks like <span class="accent">in the wild.</span></h2>
+  <p>These are examples of what creator-distributed content looks like — organic, trusted, shareable.</p>
+
+  <div class="social-grid">
+    <div class="social-mock">
+      <div class="social-header">
+        <div class="social-avatar" style="background:rgba(200,241,53,0.15); color:var(--accent);">FK</div>
+        <div>
+          <div class="social-name">FinanceKid</div>
+          <div class="social-handle">@financekid · X</div>
+        </div>
+      </div>
+      <div class="social-body">Fed just moved. Here's what it <em>actually</em> means — not the hot take, the analysis.<br><br>Asked GNOMI. Reviewed 15 sources in 30 seconds 👇</div>
+      <div class="social-card">
+        <div class="social-card-label">GNOMI Intelligence · Fed Decision</div>
+        <div class="social-card-title">Why the 25bps cut matters more than it looks</div>
+        <div class="social-card-sub">Tech equities · mortgage rates · dollar index · what history says next</div>
+      </div>
+      <div class="social-footer">
+        <span class="social-action">↗ 2.4K</span>
+        <span class="social-action">♡ 8.1K</span>
+        <span class="social-action">gnomi.com</span>
+      </div>
+    </div>
+
+    <div class="social-mock">
+      <div class="social-header">
+        <div class="social-avatar" style="background:rgba(255,107,53,0.15); color:var(--accent2);">MK</div>
+        <div>
+          <div class="social-name">Maya K</div>
+          <div class="social-handle">@mayaknows · TikTok</div>
+        </div>
+      </div>
+      <div class="social-body">NVIDIA earnings just dropped and everyone's panicking 😭<br><br>Here's what Wall Street actually missed — I ran it through GNOMI 🧠</div>
+      <div class="social-card">
+        <div class="social-card-label">GNOMI · Earnings Intelligence</div>
+        <div class="social-card-title">NVDA Q2 2026 — the 3 things analysts aren't talking about</div>
+        <div class="social-card-sub">Data center beat · guidance raised · hidden risk factors</div>
+      </div>
+      <div class="social-footer">
+        <span class="social-action">↗ 5.2K</span>
+        <span class="social-action">♡ 31K</span>
+        <span class="social-action">gnomi.com</span>
+      </div>
+    </div>
+
+    <div class="social-mock">
+      <div class="social-header">
+        <div class="social-avatar" style="background:rgba(200,241,53,0.1); color:var(--accent);">GT</div>
+        <div>
+          <div class="social-name">GT Investment Club</div>
+          <div class="social-handle">@gtinvest · Instagram</div>
+        </div>
+      </div>
+      <div class="social-body">Our analysts now prep every meeting with GNOMI — live earnings, SEC filings, market moves. All synthesized before the opening bell.<br><br>First 20 GT students to DM get free Pro 👇</div>
+      <div class="social-card">
+        <div class="social-card-label">GNOMI Campus · Georgia Tech</div>
+        <div class="social-card-title">This week's market brief — what every member should know</div>
+        <div class="social-card-sub">Fed watch · NVDA · macro signals · sector rotation</div>
+      </div>
+      <div class="social-footer">
+        <span class="social-action">↗ 412</span>
+        <span class="social-action">♡ 1.8K</span>
+        <span class="social-action">gnomi.com</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 10: CLOSE -->
+<section class="slide" data-slide="10">
+  <div class="slide-num">10 · Closing</div>
+  <h2>The insight<br>in <span class="accent">one line.</span></h2>
+
+  <div class="pullquote" style="font-size:1.5rem; margin: 2rem 0;">"Don't advertise GNOMI.<br>Let GNOMI's intelligence<br>advertise itself."</div>
+
+  <div class="grid3">
+    <div class="stat"><div class="stat-num">~$0</div><div class="stat-label">Paid CAC</div></div>
+    <div class="stat"><div class="stat-num">1,800+</div><div class="stat-label">Active users, Q1</div></div>
+    <div class="stat"><div class="stat-num">90</div><div class="stat-label">Days to launch</div></div>
+  </div>
+
+  <div class="hr"></div>
+  <ul class="pts">
+    <li>No new product features needed — works with GNOMI today</li>
+    <li>Creator engine + campus network + shareable moments = compounding flywheel</li>
+    <li>Measurable from Day 1 — WAU, share rate, creator reach, Pro conversion</li>
+    <li>Pilot ready at Georgia Tech — existing network, Day 1 execution</li>
+  </ul>
+</section>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const navDots = document.getElementById('navDots');
+
+  slides.forEach((_, i) => {
+    const dot = document.createElement('div');
+    dot.className = 'nav-dot' + (i === 0 ? ' active' : '');
+    dot.onclick = () => slides[i].scrollIntoView({ behavior: 'smooth' });
+    navDots.appendChild(dot);
+  });
+
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        const idx = [...slides].indexOf(entry.target);
+        document.querySelectorAll('.nav-dot').forEach((d, i) => {
+          d.classList.toggle('active', i === idx);
+        });
+      }
+    });
+  }, { threshold: 0.2 });
+
+  slides.forEach(s => obs.observe(s));
+</script>
+</body>
+</html>
